@@ -1,0 +1,14 @@
+services:
+  bot:
+    build: .
+    container_name: gym_diary_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-json}
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    # Планировщик и поллинг работают в одном процессе.
+    command: ["python", "-m", "workout_bot.main"]

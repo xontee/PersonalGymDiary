@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+data/*.json
+data/*.json.bak
+data/*.db
+data/*.sqlite3
+exports/
+*.log
+workout_bot_context
